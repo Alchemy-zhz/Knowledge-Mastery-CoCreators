@@ -1,0 +1,23 @@
+{
+  "id": "gemini-cli",
+  "display_name": "Gemini CLI",
+  "status": "designed",
+  "status_reason": "Uses the published user and workspace skill directories. Installer behavior is tested; live Gemini CLI discovery is not performed by this repository.",
+  "scope_paths": {
+    "custom": null,
+    "user": "~/.gemini/skills",
+    "project": ".gemini/skills"
+  },
+  "command": "gemini",
+  "invocation": [
+    "automatic activation from the skill description",
+    "/skills list to inspect discovery"
+  ],
+  "files": [],
+  "limitations": [
+    "Gemini CLI may request consent before activating the skill.",
+    "The .agents/skills alias is supported by Gemini CLI but is not used by this adapter to avoid sharing a path with other agents.",
+    "Binary file support depends on Gemini CLI tools and settings."
+  ],
+  "documentation": "https://geminicli.com/docs/cli/skills/"
+}

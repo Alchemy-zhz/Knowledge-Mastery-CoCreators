@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "skill_name": "knowledge-mastery-cocreators",
+  "source": "../skill/knowledge-mastery-cocreators",
+  "adapters": [
+    {
+      "id": "generic",
+      "manifest": "generic/adapter.json"
+    },
+    {
+      "id": "codex",
+      "manifest": "codex/adapter.json"
+    },
+    {
+      "id": "claude-code",
+      "manifest": "claude-code/adapter.json"
+    },
+    {
+      "id": "gemini-cli",
+      "manifest": "gemini-cli/adapter.json"
+    },
+    {
+      "id": "cursor",
+      "manifest": "cursor/adapter.json"
+    }
+  ]
+}

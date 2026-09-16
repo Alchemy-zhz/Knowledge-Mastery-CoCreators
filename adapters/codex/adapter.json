@@ -1,0 +1,27 @@
+{
+  "id": "codex",
+  "display_name": "Codex",
+  "status": "designed",
+  "status_reason": "Uses the published Agent Skills discovery paths and optional agents/openai.yaml metadata. Installer behavior is tested; a live Codex runtime discovery test is not performed by this repository.",
+  "scope_paths": {
+    "custom": null,
+    "user": "~/.agents/skills",
+    "project": ".agents/skills"
+  },
+  "command": "codex",
+  "invocation": [
+    "$knowledge-mastery-cocreators",
+    "automatic matching from the skill description"
+  ],
+  "files": [
+    {
+      "source": "agents/openai.yaml",
+      "destination": "agents/openai.yaml"
+    }
+  ],
+  "limitations": [
+    "Binary file support depends on tools available in the current Codex environment.",
+    "The legacy ~/.codex/skills directory is not used by this installer; current Codex discovery uses ~/.agents/skills for user skills."
+  ],
+  "documentation": "https://learn.chatgpt.com/docs/build-skills"
+}

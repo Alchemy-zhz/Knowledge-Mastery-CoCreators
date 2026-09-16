@@ -1,0 +1,1 @@
+"""Core skill specification tests."""

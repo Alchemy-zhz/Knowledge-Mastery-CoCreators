@@ -1,0 +1,23 @@
+{
+  "id": "claude-code",
+  "display_name": "Claude Code",
+  "status": "designed",
+  "status_reason": "Uses the published ~/.claude/skills and .claude/skills skill directories. Installer behavior is tested; live Claude Code discovery is not performed by this repository.",
+  "scope_paths": {
+    "custom": null,
+    "user": "~/.claude/skills",
+    "project": ".claude/skills"
+  },
+  "command": "claude",
+  "invocation": [
+    "/knowledge-mastery-cocreators",
+    "automatic matching from the skill description"
+  ],
+  "files": [],
+  "limitations": [
+    "Supports the Agent Skills standard core.",
+    "Dynamic context injection or subagent execution are not required and are not used.",
+    "Binary file support depends on the Claude Code environment and available tools."
+  ],
+  "documentation": "https://code.claude.com/docs/en/skills"
+}

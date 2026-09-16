@@ -1,276 +1,283 @@
 # Knowledge-Mastery-CoCreators
 
-一个可开源的 Codex Skill，用于帮助学生基于课程资料完成“理解知识 → 建立体系 → 总结复习 → 检测掌握 → 查漏补缺”的学习闭环。
+> 一个帮助学生从课程资料走向知识掌握的可复用 AI Agent Skill。
 
-当前项目不是独立的网页应用、命令行工具或 API，而是一套可供 Codex 加载的 Skill 规范。项目内不包含具体课程内容，只包含工作流程、教学要求、输出结构与真实性约束。使用时必须由用户提供课件、讲义、教材、笔记等资料作为事实来源。
+它不是“把课件压缩成摘要”的提示词，而是一套以通用 Agent Skill 为核心、通过 Adapter 接入不同 AI Agent 的学习工作流。项目不包含具体课程内容，只定义如何基于用户提供的资料完成理解、总结、检测、查漏补缺。
 
-## 1. 项目解决什么问题
+[Agent Skills Specification](https://agentskills.io/specification) · [架构说明](docs/architecture.md) · [安装指南](docs/installation.md) · [使用指南](docs/usage.md) · [适配状态](docs/adapters.md)
 
-传统做法往往只是把老师提供的文件“压缩成一份知识点总结”，这只能让学生获得一份阅读材料，无法证明学生是否真正学会。
+## ✨ Features
 
-本 Skill 解决的是以下问题：
+- **三阶段学习闭环**：自学掌握 → 总结复习 → 掌握检测。
+- **真实性约束**：课程知识必须来自用户资料；补充知识和资料缺口必须明确标注。
+- **知识体系构建**：整理概念、定义、公式、定理、条件、方法、例题、易错点和跨章节联系。
+- **四级检测**：覆盖知识记忆、理解、应用和综合，不以“看过总结”代替“证明掌握”。
+- **薄弱点回补**：错误定位到具体知识点，执行重新讲解 → 简化示例 → 再检测。
+- **两种学习模式**：正常掌握与快速补学，区别在顺序和优先级，不删除核心解释。
+- **跨 Agent 核心**：教学规则与安装路径、调用语法、平台配置彻底分离。
+- **安全安装**：支持 dry-run、冲突检测、受管升级、备份卸载和 doctor。
 
-- 课程资料零散：PPT、PDF、Word、Markdown、TXT 等文件混杂，难以形成统一体系。
-- 学生只会浏览，不会复习：缺少知识地图、重点分级、易错点和知识串联。
-- 学习效果无法确认：只给总结不检测，无法知道学生是否理解、能否应用、薄弱点在哪里。
-- 考试前盲目补学：不能区分正常学习和快速补学，可能为了速度删掉核心知识解释。
-- 资料真实性风险：生成内容时容易把模型自身知识、老师没有讲过的例题或考试信息混入课程内容。
-
-项目的最终目标不是“总结得有多漂亮”，而是让学生看完并经过检测后，真正掌握课程知识。
-
-## 2. 主要功能
-
-### 2.1 多格式课程资料统一分析
-
-支持这些输入文件类型：
-
-- PPT
-- PPTX
-- PDF
-- MD
-- DOC
-- DOCX
-- TXT
-
-如果用户一次提供多个文件，Skill 会将全部文件视为同一门课程的资料集合，统一提取、去重、分类并建立完整知识体系。
-
-### 2.2 正常学习与快速补学
-
-- 模式 A：正常学习，适合跟随课程进度、课后复习和系统掌握。
-- 模式 B：快速补学，适合临近期中、期末、遗忘较多或基础薄弱的学生。
-
-两种模式都必须完成完整知识学习，区别主要在学习顺序、重点优先级和复习方式，不能为了快速而删除核心知识的必要解释。
-
-### 2.3 三阶段学习闭环
-
-#### 第一阶段：自学掌握
-
-按章节建立知识结构，以“由浅入深”的方式解释核心概念、公式、定理、使用条件、应用方法、例题、易错点，并主动建立知识点之间的前后联系。
-
-#### 第二阶段：总结复习
-
-生成全课程知识地图、核心知识总结、公式与定理清单、重点等级、易错点、易混淆知识和全课程知识串联。如用户说明“马上考试”或“期末复习”，自动提供考前高效复习路线。
-
-#### 第三阶段：掌握检测
-
-按照“知识记忆 → 理解 → 应用 → 综合”四个层次出题。默认采用“先出题，等学生回答，再批改”的方式，逐题判断掌握程度，分析错误原因，定位薄弱知识点，并回到第一阶段进行补学后再测。
-
-### 2.4 资料真实性控制
-
-- 禁止凭空增加课程知识。
-- 禁止编造老师讲过的例题、考试重点或考试范围。
-- 禁止把模型自身知识伪装成课程资料内容。
-- 确需补充通用知识时，明确标注【补充解释】。
-- 资料没有说明或明显缺失时，明确标注【资料未明确说明】或【资料可能不完整】。
-
-### 2.5 学科自动适配
-
-根据不同学科调整讲解重点，包括数学、物理、化学、生物、计算机、英语以及其他学科。具体重点由用户提供的真实课程内容决定。
-
-### 2.6 最终 Markdown 学习资料
-
-在用户需要完整资料时，可以输出适合保存为《课程名称》_知识掌握与复习指南.md 的文档，包含课程知识地图、第一阶段自学内容、第二阶段复习内容、第三阶段检测内容和最终掌握清单。
-
-## 3. 安装方法
-
-本 Skill 需要在 Codex 环境中使用。安装方式是把整个 `knowledge-mastery-cocreators` 目录放入 Codex skills 根目录。
-
-通常的安装路径是：
+## 🧠 How it works
 
 ```text
-~/.codex/skills/knowledge-mastery-cocreators
+课程资料
+   ↓
+输入清单与读取能力检查
+   ↓
+知识提取
+   ↓
+知识体系
+   ↓
+自学掌握
+   ↓
+总结复习
+   ↓
+知识检测
+   ↓
+查漏补缺
+   ↓
+再次检测
 ```
 
-PowerShell 安装示例：
+核心 Skill 位于 `skill/knowledge-mastery-cocreators/`，是唯一教学规则源。Adapter 只声明平台如何安装、发现和调用，不复制完整 Skill。
+
+## 📚 Learning workflow
+
+### Phase 1: Self Study
+
+帮助理解：
+
+- 概念、定义、公式、定理与使用条件
+- 方法、推导、例题与解题过程
+- 易错点、易混淆知识与缺失条件
+- 本章结构、前置知识和后续应用
+
+### Phase 2: Review
+
+形成课程全景：
+
+- 全课程知识地图
+- 核心知识、公式与定理
+- 重点优先级与考前复习路线
+- 易错点、易混淆知识和知识串联
+- 掌握清单
+
+### Phase 3: Assessment
+
+按以下层次检测：
+
+```text
+记忆 → 理解 → 应用 → 综合
+```
+
+默认流程：
+
+```text
+出题 → 学生回答 → 批改 → 分析错误 → 定位薄弱知识 → 补学 → 再检测
+```
+
+## 📥 文件能力边界
+
+本项目中的 Skill 规则支持处理：
+
+- PDF
+- PPT / PPTX
+- DOC / DOCX
+- Markdown
+- TXT
+- 粘贴文本或 OCR 提取文本
+- 同一课程的多个文件
+
+但必须区分：
+
+| 能力 | 含义 |
+| --- | --- |
+| Skill 支持处理 | Core 中已有针对该资料类型的学习、提取和来源追踪规则 |
+| Agent 实际可读取 | 当前宿主 Agent 确实拥有解析该文件的条件和工具 |
+
+如果 Agent 无法读取某种格式，Skill 必须明确报告并请求文本、Markdown/TXT、OCR 或宿主工具转换。不得根据文件名猜测内容，也不得假装已经完成分析。
+
+## 🚀 安装
+
+当前支持从 GitHub 源码或生成的 ZIP 包安装。尚未发布到 PyPI、npm 或公共 Skill Registry，因此 README 不宣称 `npx`、`pip install` 等尚不存在的方式。
+
+要求 Python 3.9+。
+
+```bash
+git clone https://github.com/Alchemy-zhz/Knowledge-Mastery-CoCreators.git
+cd Knowledge-Mastery-CoCreators
+```
+
+安装到用户级 Agent Skill 目录：
+
+```bash
+python installer/install.py --target codex
+python installer/install.py --target claude-code
+python installer/install.py --target gemini-cli
+python installer/install.py --target cursor
+```
+
+安装到项目级目录：
+
+```bash
+python installer/install.py --target codex --scope project --project .
+python installer/install.py --target claude-code --scope project --project .
+python installer/install.py --target gemini-cli --scope project --project .
+python installer/install.py --target cursor --scope project --project .
+```
+
+通用手动安装：
+
+```bash
+python installer/install.py --target generic --dest /path/to/skills
+```
+
+Windows PowerShell：
 
 ```powershell
-cd path/to/this/repository
-
-$skillRoot = if ($env:CODEX_HOME) {
-    Join-Path $env:CODEX_HOME "skills"
-} else {
-    Join-Path $env:USERPROFILE ".codex\skills"
-}
-
-Copy-Item -Recurse -Force .\knowledge-mastery-cocreators (Join-Path $skillRoot "knowledge-mastery-cocreators")
+.\installer\install.ps1 --target codex
 ```
 
-macOS 或 Linux 安装示例：
+macOS / Linux：
 
 ```bash
-SKILL_ROOT="${CODEX_HOME:-$HOME/.codex}/skills"
-mkdir -p "$SKILL_ROOT"
-cp -R ./knowledge-mastery-cocreators "$SKILL_ROOT/knowledge-mastery-cocreators"
+sh installer/install.sh --target codex
 ```
 
-安装后，可以在 Codex 会话中使用 `$knowledge-mastery-cocreators` 显式调用，也可以保留默认的自动发现能力。
+## 🧪 安全预览、升级与卸载
 
-## 4. 使用方法
-
-### 4.1 准备输入
-
-把需要学习的课程资料放入当前 Codex 会话可访问的位置，例如：
-
-- 老师课件 `chapter1.pdf`
-- 老师讲义 `chapter2.md`
-- 课堂 Word 笔记 `lecture-notes.docx`
-- 学生自己的 Markdown 笔记 `my-notes.md`
-
-### 4.2 提出学习请求
-
-推荐在请求中说明：
-
-```text
-课程名称
-学习模式：正常学习 或 快速补学
-考试时间或复习目标
-考试范围或章节范围
-当前掌握程度
-资料文件列表
-```
-
-如果没有说明，Skill 默认采用“正常知识掌握模式”。当用户表示“没怎么学”“马上考试”“基础很差”“帮我突击”时，会自动切换为“快速补学模式”。
-
-### 4.3 遵循交互流程
-
-典型使用流程如下：
-
-1. Codex 读取并分析全部课程资料。
-2. 判断学习模式和章节范围。
-3. 进入第一阶段，逐章帮助学生理解知识并建立联系。
-4. 进入第二阶段，生成知识地图、核心知识、易错点和复习路线。
-5. 进入第三阶段，根据课程资料出题检测。
-6. 根据作答结果批改并分析薄弱知识点。
-7. 对未掌握的内容重新讲解、练习并再次检测。
-
-### 4.4 选择交互式学习或生成完整文档
-
-- 如果学生希望逐题练习，可以让 Codex 先出题，学生回答后再批改。
-- 如果学生希望保存完整资料，可以让 Codex 生成《课程名称》_知识掌握与复习指南.md。
-- 如果学生需要考前突击，可以明确提供考试时间，Skill 会调整学习路线，但不会删除核心知识解释。
-
-## 5. 输入输出示例
-
-### 示例一：完整复习指南
-
-输入：
-
-```text
-请使用 $knowledge-mastery-cocreators，根据以下资料帮我完成一门课的学习：
-
-- 高等数学_第一章PPT.pptx
-- 高等数学_第二章PPT.pptx
-- 高等数学_第三章PPT.pptx
-- 高等数学_复习题集.pdf
-- 我的课堂笔记.md
-
-课程名称：高等数学
-学习模式：正常学习
-章节范围：第一章到第三章
-目标：系统掌握并生成一份可保存的复习指南
-```
-
-输出：
-
-```text
-高等数学_知识掌握与复习指南.md
-
-文档包含：
-- 课程知识地图
-- 章节之间的关系和推荐学习路线
-- 第一章到第三章的核心知识点讲解
-- 公式、定理、使用条件、例题和易错点
-- 全课程知识串联
-- 按知识记忆、理解、应用、综合设计的掌握检测题
-- 最终掌握清单
-```
-
-### 示例二：考前快速补学
-
-输入：
-
-```text
-请使用 $knowledge-mastery-cocreators 帮我补《数据结构》。
-
-我平时没怎么学，5天后考试。
-资料：数据结构讲义.pdf、课堂作业.docx、老师复习PPT.pptx
-```
-
-输出：
-
-```text
-自动进入快速补学模式。
-
-第一阶段先按优先级建立课程框架并讲解核心知识：
-1. 这门课的整体逻辑
-2. 线性表、栈、队列、树、图、查找、排序等主要模块的位置关系
-3. 每个模块需要优先掌握的核心概念和典型算法
-
-随后进入第二阶段，输出考前复习路线：
-1. 核心基础知识
-2. 重要方法和公式
-3. 典型应用
-4. 易错点
-5. 拓展内容
-
-最后进入第三阶段，按课程资料出题检测。
-```
-
-### 示例三：交互式掌握检测
-
-输入：
-
-```text
-请使用 $knowledge-mastery-cocreators 检测我是否掌握了《物理》第一章。
-
-资料：物理_第一章讲义.pdf
-我的水平：概念能看懂，但不太会做题
-```
-
-输出：
-
-```text
-先出题，不直接公布答案。
-
-题目会覆盖：
-- Level 1：定义和基本概念
-- Level 2：物理意义、判断依据和使用条件
-- Level 3：利用公式完成计算或分析案例
-- Level 4：多知识点综合应用
-
-学生作答后，Codex 会逐题给出：
-- 掌握 / 基本掌握 / 掌握不牢 / 未掌握
-- 错误知识点和错误类型
-- 正确理解与正确方法
-- 回到第一阶段补学后再次检测
-```
-
-## 目录结构
-
-```text
-.
-├── README.md
-├── LICENSE
-└── knowledge-mastery-cocreators/
-    ├── SKILL.md
-    ├── agents/
-    │   └── openai.yaml
-    └── references/
-        ├── skill-foundations.md
-        ├── phase-1-self-study.md
-        ├── phase-2-review.md
-        ├── phase-3-assessment.md
-        └── output-and-adaptation.md
-```
-
-## 验证
-
-可以使用 Codex skill 自带的 validator 检查目录结构：
+只查看将要执行的操作：
 
 ```bash
-python /path/to/skill-creator/scripts/quick_validate.py ./knowledge-mastery-cocreators
+python installer/install.py --target codex --dry-run
 ```
 
-## 发布注意
+升级已有受管安装：
 
-项目本身不包含私人资料，并已包含 MIT `LICENSE`。正式发布前请确认版权行是否需要修改为你本人或组织的名称，并按需补充 `CONTRIBUTING` 等仓库级文件。
+```bash
+python installer/install.py --target codex --upgrade
+```
+
+卸载：
+
+```bash
+python installer/uninstall.py --target codex
+```
+
+卸载器只移动带本项目安装标记的目录，不会删除无关目录；旧版本会保留为时间戳备份。
+
+环境检查：
+
+```bash
+python installer/doctor.py
+python installer/doctor.py --target codex
+```
+
+## 🔌 Agent 兼容状态
+
+状态定义：
+
+- **Verified**：已在真实产品环境中测试。
+- **Designed**：根据官方公开加载机制实现，但尚未在本仓库中完成真实产品运行验证。
+- **Manual**：可通过通用方式手动加载。
+- **Unsupported**：当前没有可靠方式。
+
+| Agent | Adapter 状态 | 安装器行为 | 调用方式 |
+| --- | --- | --- | --- |
+| Generic | Manual | 测试覆盖 | 手动加载 `SKILL.md` |
+| Codex | Designed | 测试覆盖 | `$knowledge-mastery-cocreators` 或自动匹配 |
+| Claude Code | Designed | 测试覆盖 | `/knowledge-mastery-cocreators` 或自动匹配 |
+| Gemini CLI | Designed | 测试覆盖 | 自动激活；`/skills list` 检查发现 |
+| Cursor | Designed | 测试覆盖 | `/knowledge-mastery-cocreators` 或自动应用 |
+
+当前没有将任何 Agent 运行时发现标记为 Verified。安装路径来自各平台官方公开机制；要升级为 Verified，需要真实 Agent 安装、发现、调用和输出测试。
+
+详细说明见 [docs/adapters.md](docs/adapters.md)。
+
+## 🎯 使用方法
+
+推荐请求格式：
+
+```text
+使用 Knowledge-Mastery-CoCreators 帮我学习这门课。
+
+课程名称：
+章节/考试范围：
+学习模式：正常掌握 / 快速补学
+目标：
+当前掌握程度：
+期望输出：互动学习 / 完整复习指南 / 掌握检测
+
+资料：
+- ...
+```
+
+如果只说“马上考试、基础很差、帮我突击”，Skill 会进入快速补学模式。未说明时默认正常掌握模式。
+
+互动检测默认先出题、等待回答，再批改和诊断。只有用户明确要求时，才直接提供答案。
+
+完整示例见 [examples/sample-output.md](examples/sample-output.md)。
+
+## 🗂️ 项目结构
+
+```text
+Knowledge-Mastery-CoCreators/
+├── skill/knowledge-mastery-cocreators/
+│   ├── SKILL.md
+│   ├── workflows/
+│   ├── templates/
+│   └── references/
+├── adapters/
+│   ├── catalog.json
+│   ├── generic/
+│   ├── codex/
+│   ├── claude-code/
+│   ├── gemini-cli/
+│   └── cursor/
+├── installer/
+│   ├── install.py
+│   ├── uninstall.py
+│   ├── doctor.py
+│   ├── build-dist.py
+│   ├── install.ps1
+│   └── install.sh
+├── tests/
+├── examples/
+├── docs/
+├── VERSION
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+└── SECURITY.md
+```
+
+## ✅ 验证与发布包
+
+运行仓库测试：
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+检查 Skill、Adapter 和安装状态：
+
+```bash
+python installer/doctor.py --json
+```
+
+构建分发 ZIP：
+
+```bash
+python installer/build-dist.py
+```
+
+默认输出：
+
+```text
+dist/Knowledge-Mastery-CoCreators.zip
+```
+
+ZIP 包含核心 Skill、Adapter、安装器、文档、许可证和 `release-manifest.json`。
+
+## 📄 License
+
+[MIT](LICENSE)

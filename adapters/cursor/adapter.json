@@ -1,0 +1,23 @@
+{
+  "id": "cursor",
+  "display_name": "Cursor",
+  "status": "designed",
+  "status_reason": "Uses the published ~/.cursor/skills and .cursor/skills skill directories. Installer behavior is tested; live Cursor discovery is not performed by this repository.",
+  "scope_paths": {
+    "custom": null,
+    "user": "~/.cursor/skills",
+    "project": ".cursor/skills"
+  },
+  "command": "cursor",
+  "invocation": [
+    "/knowledge-mastery-cocreators",
+    "automatic application"
+  ],
+  "files": [],
+  "limitations": [
+    "User skills in ~/.cursor/skills are local unless cloud sync is enabled in Cursor.",
+    "Cursor also loads .agents, .claude, and .codex skill directories, but this adapter installs only to the Cursor-specific path.",
+    "Binary file support depends on Cursor's available tools."
+  ],
+  "documentation": "https://cursor.com/docs/skills"
+}

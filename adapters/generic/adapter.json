@@ -1,0 +1,21 @@
+{
+  "id": "generic",
+  "display_name": "Generic Agent",
+  "status": "manual",
+  "status_reason": "Works with any agent that can load SKILL.md or receive its contents as instructions. Automatic discovery is agent-specific.",
+  "scope_paths": {
+    "custom": null,
+    "user": null,
+    "project": null
+  },
+  "command": null,
+  "invocation": [
+    "Load SKILL.md from the installed directory.",
+    "Ask the agent to follow it for course-material study, review, and assessment."
+  ],
+  "files": [],
+  "limitations": [
+    "Requires an explicit destination via --dest.",
+    "Automatic activation and document parsing depend on the host agent."
+  ]
+}
