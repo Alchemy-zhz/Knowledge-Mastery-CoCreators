@@ -2,11 +2,11 @@
 name: knowledge-mastery-cocreators
 description: Builds a source-grounded course mastery workflow from user-provided learning materials. Use for understanding concepts, creating a review guide or knowledge map, practicing with multiple files, and running memory-to-synthesis assessments that diagnose gaps and guide relearning.
 license: MIT
-compatibility: Requires an agent that can read the supplied source material or receive extracted text. PDF, Office, and slide parsing depends on host-provided tools; unsupported formats must be reported instead of guessed.
 metadata:
   author: Alchemy-zhz and contributors
-  version: "0.2.0"
+  version: "0.2.1"
   repository: "https://github.com/Alchemy-zhz/Knowledge-Mastery-CoCreators"
+  compatibility: "Requires an agent that can read the supplied source material or receive extracted text. PDF, Office, and slide parsing depends on host-provided tools; unsupported formats must be reported instead of guessed."
 ---
 
 # Knowledge-Mastery-CoCreators

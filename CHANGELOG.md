@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and semantic versioning.
 
+## [0.2.1] - 2026-12-02
+
+### Added
+
+- Regression coverage for renderable mathematical notation in generated Markdown.
+
+### Changed
+
+- Python 3.9 CI now runs on Ubuntu 22.04 so the supported version remains available.
+- Skill compatibility metadata now uses the `metadata` map accepted by the current Skill validator.
+
+### Fixed
+
+- Markdown artifacts now render inline and display mathematics with `$...$` and `$$...$$` instead of exposing bare LaTeX or code-formatted formulas.
+- Formula guidance and templates now handle table-safe math delimiters and forbid raw LaTeX in final learning documents.
+
 ## [0.2.0] - 2026-09-16
 
 ### Added

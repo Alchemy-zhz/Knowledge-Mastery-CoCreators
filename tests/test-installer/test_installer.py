@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -17,12 +18,17 @@ BUILDER = REPO_ROOT / "installer" / "build-dist.py"
 SKILL_NAME = "knowledge-mastery-cocreators"
 
 
-def run_script(script: Path, *args: str) -> subprocess.CompletedProcess[str]:
+def run_script(
+    script: Path,
+    *args: str,
+    env: dict[str, str] | None = None,
+) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [sys.executable, str(script), *args],
         cwd=REPO_ROOT,
         text=True,
         capture_output=True,
+        env=env,
         check=False,
     )
 
@@ -79,12 +85,19 @@ class InstallerTests(unittest.TestCase):
             self.assertIn("[generic] installed", doctor.stdout)
 
     def test_default_doctor_returns_source_report_without_requiring_all_agents(self) -> None:
-        result = run_script(DOCTOR, "--json")
-        self.assertEqual(result.returncode, 0, result.stderr)
-        report = json.loads(result.stdout)
-        self.assertEqual(report["source"]["status"] if "status" in report["source"] else "ok", "ok")
-        generic = next(item for item in report["targets"] if item["target"] == "generic")
-        self.assertEqual(generic["status"], "skipped")
+        with tempfile.TemporaryDirectory() as temp:
+            env = os.environ.copy()
+            env["HOME"] = temp
+            env["USERPROFILE"] = temp
+            result = run_script(DOCTOR, "--json", env=env)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = json.loads(result.stdout)
+            self.assertEqual(
+                report["source"]["status"] if "status" in report["source"] else "ok",
+                "ok",
+            )
+            generic = next(item for item in report["targets"] if item["target"] == "generic")
+            self.assertEqual(generic["status"], "skipped")
 
     def test_managed_upgrade_backs_up_modified_install(self) -> None:
         with tempfile.TemporaryDirectory() as temp:

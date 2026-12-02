@@ -31,11 +31,13 @@ class SkillStructureTests(unittest.TestCase):
         self.assertEqual(fields["name"], SKILL_ROOT.name)
         self.assertRegex(fields["name"], r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
         self.assertLessEqual(len(fields["description"]), 1024)
-        self.assertLessEqual(len(fields["compatibility"]), 500)
+        self.assertNotIn("compatibility", fields)
         self.assertEqual(fields["metadata"], "")
 
+        skill_text = SKILL_FILE.read_text(encoding="utf-8")
         version = (REPO_ROOT / "VERSION").read_text(encoding="utf-8").strip()
-        self.assertIn(f'version: "{version}"', SKILL_FILE.read_text(encoding="utf-8"))
+        self.assertIn(f'version: "{version}"', skill_text)
+        self.assertIn("  compatibility:", skill_text)
 
     def test_required_resources_exist(self) -> None:
         required = [
