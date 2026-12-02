@@ -124,6 +124,16 @@ Use the bundled templates when a durable Markdown artifact is requested:
 - [review guide](templates/review-guide.md)
 - [assessment](templates/assessment.md)
 
+## Mathematical Notation
+
+Write mathematical expressions with renderable Markdown math delimiters:
+
+- Use `$...$` for inline math, such as $A \subseteq B$.
+- Use `$$...$$` for standalone display math, multi-line derivations, matrices, and aligned equations.
+- Never emit bare LaTeX, wrap a formula in a code span, or place a formula in a code block when the artifact should display the result.
+- Plain parentheses or brackets do not activate math rendering. Write `$A \subseteq B$`, not `(A \subseteq B)`.
+- Inside Markdown tables, use `\mid`, `\vert`, `\lvert`, and `\rvert` instead of a raw `|` that would split the cell.
+
 For final output structure and subject adaptation, read [output and adaptation](references/output-and-adaptation.md). The preferred filename is:
 
 ```text

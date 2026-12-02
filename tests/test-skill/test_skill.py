@@ -96,6 +96,22 @@ class SkillStructureTests(unittest.TestCase):
         self.assertIn("cannot be read", text)
         self.assertIn("Never infer file contents", text)
 
+    def test_math_notation_requires_renderable_markdown_delimiters(self) -> None:
+        skill_text = SKILL_FILE.read_text(encoding="utf-8")
+        output_rules = (SKILL_ROOT / "references" / "output-and-adaptation.md").read_text(
+            encoding="utf-8"
+        )
+        quality_rules = (SKILL_ROOT / "references" / "quality-rules.md").read_text(
+            encoding="utf-8"
+        )
+
+        self.assertIn("$...$", skill_text)
+        self.assertIn("$$...$$", skill_text)
+        self.assertIn("Never emit bare LaTeX", skill_text)
+        self.assertIn("数学公式格式", output_rules)
+        self.assertIn("$A \\subseteq B$", output_rules)
+        self.assertIn("Never emit bare LaTeX", quality_rules)
+
     def test_repository_documentation_links_resolve(self) -> None:
         link_pattern = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
         markdown_files = [

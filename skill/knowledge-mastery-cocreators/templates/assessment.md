@@ -25,7 +25,7 @@ Use this template to design or record a Phase 3 assessment.
 
 ### Question 1 - Recall
 
-<Question>
+<Question, using $...$ for inline mathematics and $$...$$ for display mathematics>
 
 ### Question 2 - Understanding
 
@@ -78,3 +78,5 @@ Use this template to design or record a Phase 3 assessment.
 
 Do not invent percentages when the evidence does not support them.
 ```
+
+Render all mathematical expressions with `$...$` inline or `$$...$$` in blocks. Do not leave bare LaTeX or format formulas as code.

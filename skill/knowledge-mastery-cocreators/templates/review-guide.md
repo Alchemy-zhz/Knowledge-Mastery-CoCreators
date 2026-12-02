@@ -36,7 +36,7 @@ Use this template for the Phase 2 whole-course review artifact.
 
 **Meaning:** <compact but complete recall cue>
 
-**Formula or rule:** <formula and meaning>
+**Formula or rule:** <inline math such as $<formula>$ and its meaning>
 
 **Conditions:** <validity conditions>
 
@@ -50,7 +50,7 @@ Use this template for the Phase 2 whole-course review artifact.
 
 | Name | Expression | Variables and Units | Conditions | Typical Use | Common Error |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
+| <name> | $<expression>$ | <variables and units> | $<condition>$ | <use> | <error> |
 
 ## Confusing Knowledge
 
@@ -98,3 +98,5 @@ Use this template for the Phase 2 whole-course review artifact.
 ````
 
 Priority labels describe learning importance, never guessed exam probability.
+
+Use `$...$` for formulas in prose and tables, and `$$...$$` for standalone derivations. Do not emit bare LaTeX or format formulas as code.

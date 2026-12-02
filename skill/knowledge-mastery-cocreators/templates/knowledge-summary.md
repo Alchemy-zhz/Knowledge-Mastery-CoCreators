@@ -34,7 +34,7 @@ Use this template for the Phase 1 study artifact or for a chapter-level explanat
 
 **What it is:** <intuitive explanation>
 
-**Formal definition or rule:** <source-grounded definition>
+**Formal definition or rule:** <source-grounded definition or inline math such as $<formula>$>
 
 **Core content:** <components, classification, variables, units, or process>
 
@@ -72,3 +72,5 @@ Use this template for the Phase 1 study artifact or for a chapter-level explanat
 ````
 
 Use `[Supplementary explanation]`, `[Not specified in the source]`, and `[Generated example]` inline when needed.
+
+Render mathematics with `$...$` inline and `$$...$$` in blocks. Do not leave bare LaTeX or format formulas as code.

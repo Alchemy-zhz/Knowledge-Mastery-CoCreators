@@ -37,6 +37,7 @@ Apply this gate before delivering substantial teaching, review, or assessment ou
 ## Output Quality
 
 - Use stable Markdown headings and tables.
+- Render every mathematical expression with `$...$` for inline math or `$$...$$` for display math. Never emit bare LaTeX or place a formula in a code span or code block in the final artifact.
 - Preserve the learner's language unless requested otherwise.
 - Keep the final artifact usable without requiring the original chat context.
 - Include a mastery checklist and clearly marked unresolved gaps.
@@ -49,6 +50,7 @@ Apply this gate before delivering substantial teaching, review, or assessment ou
 [ ] Definitions, formulas, conditions, examples, and warnings are covered
 [ ] Knowledge structure and connections are explicit
 [ ] Four assessment levels are represented
+[ ] Mathematical expressions use renderable Markdown delimiters
 [ ] Weak points lead to repair and reassessment
 [ ] No invented course or exam facts remain
 ```
